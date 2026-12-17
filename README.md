@@ -1,6 +1,6 @@
-# Explainable AI-Based Malaria Diagnosis and Decision Support System
+# Explainable AI Decision Support System for Image-Based Diagnosis
 
-An image-based system that detects malaria parasites in blood smear cell images, **explains each prediction visually**, and turns the result into a **confidence-graded recommendation** for the clinician.
+An **explainable AI decision-support system for image-based diagnosis**. The case study detects malaria parasites in blood smear cell images, **explains each prediction visually**, and turns the result into a **confidence-graded recommendation** for the clinician.
 
 It combines three parts in one working tool:
 
@@ -8,7 +8,7 @@ It combines three parts in one working tool:
 2. **Explainability:** custom Grad-CAM and Grad-CAM++ implementations (built on TensorFlow's `GradientTape`) that show which regions of the cell drove the prediction.
 3. **Decision support:** a Flask web application that returns the prediction, its Grad-CAM overlay and a rule-based recommendation on a single page.
 
-> Graduation project, BSc in Information Technology, University of Khartoum, 2026.
+> Graduation project, BSc in Information Technology, University of Khartoum, 2026 (thesis title: *Explainable AI-Based Malaria Diagnosis and Decision Support System*).
 > Authors: Reel Abd Elmoniem, Tagwa Amin, Shaima Mamoun.
 
 > ⚠️ **Research prototype.** This system is a proof of concept. It is intended to assist, not replace, a qualified healthcare provider, and it has **not** been clinically validated.
@@ -42,6 +42,7 @@ In the thesis, Grad-CAM and Grad-CAM++ heatmaps for ten test images (correctly c
 ├── malaria-mobilenetv2-training.ipynb      # Model training, evaluation and explainability (Kaggle notebook)
 └── Clinical Decision Support Web Application/
     ├── app.py                              # Flask application (upload, prediction, Grad-CAM, recommendation)
+    ├── requirements.txt                    # Python dependencies for the web app
     ├── model/
     │   └── malaria_mobilenetv2_final.keras # Trained model (loaded once at startup)
     ├── templates/
@@ -106,15 +107,15 @@ The thresholds are predefined and have **not** been clinically validated.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/shaimamamoun2017-gif/Explainable-AI-Based-Malaria-Diagnosis-and-Decision-Support-System.git
-cd Explainable-AI-Based-Malaria-Diagnosis-and-Decision-Support-System/"Clinical Decision Support Web Application"
+git clone https://github.com/shaimamamoun2017-gif/Explainable-AI-Decision-Support-System.git
+cd Explainable-AI-Decision-Support-System/"Clinical Decision Support Web Application"
 
 # 2. (Recommended) create and activate a virtual environment
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 
 # 3. Install dependencies
-pip install flask tensorflow numpy pillow opencv-python matplotlib
+pip install -r requirements.txt
 
 # 4. Start the application
 python app.py
